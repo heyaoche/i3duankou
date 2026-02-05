@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>i3私端 - 成功连接</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 25px;
+            box-shadow: 0 20px 40px rgba(255, 105, 180, 0.3);
+            width: 100%;
+            max-width: 500px;
+            overflow: hidden;
+            animation: fadeIn 0.8s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .header {
+            background: linear-gradient(to right, #ff758c, #ff7eb3);
+            color: white;
+            text-align: center;
+            padding: 40px 30px;
+            position: relative;
+        }
+        
+        .success-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        
+        .status {
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }.logo {
+            font-size: 3rem;
+            font-weight: 900;
+            margin: 15px 0;
+            background: linear-gradient(to right, #ffffff, #ffe6f2);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 5px 15px rgba(255, 105, 180, 0.2);
+        }
+        
+        .content {
+            padding: 40px 30px;
+            text-align: center;
+        }
+        
+        .message {
+            font-size: 1.4rem;
+            color: #ff69b4;
+            margin-bottom: 25px;
+            line-height: 1.6;
+            font-weight: 500;
+        }
+        
+        .decoration {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 30px 0;
+        }
+        
+        .circle {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            animation: pulse 1.5s infinite;
+        }
+        
+        .circle:nth-child(1) { background: #ff9a9e; animation-delay: 0s; }
+        .circle:nth-child(2) { background: #ff7eb3; animation-delay: 0.2s; }
+        .circle:nth-child(3) { background: #ff758c; animation-delay: 0.4s; }
+        .circle:nth-child(4) { background: #ff9a9e; animation-delay: 0.6s; }
+        .circle:nth-child(5) { background: #ff7eb3; animation-delay: 0.8s; }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.2); opacity: 0.7; }
+        }
+        
+        .footer {
+            background: #fff5f7;
+            padding: 25px;
+            text-align: center;
+            border-top: 2px dashed #ffb6c1;
+        }
+        
+        .greeting {
+            font-size: 1.3rem;
+            color: #ff4081;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .heart {
+            color: #ff4081;
+            animation: heartbeat 1.5s infinite;
+            display: inline-block;
+        }
+        
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+        
+        .features {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 25px;
+        }
+        
+        .feature {
+            background: #fff0f5;
+            padding: 12px 20px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            color: #d81b60;
+            font-weight: 500;
+            border: 2px solid #ffc1cc;
+            transition: all 0.3s;
+        }
+        
+        .feature:hover {
+            background: #ffebee;
+            transform: translateY(-3px);
+        }
+        
+        .action-btn {
+            background: linear-gradient(to right, #ff758c, #ff7eb3);
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-top: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 10px 20px rgba(255, 105, 180, 0.3);
+        }.action-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 25px rgba(255, 105, 180, 0.4);
+        }
+        
+        .action-btn:active {
+            transform: translateY(-2px);
+        }
+        
+        .connection-info {
+            background: #fffafb;
+            padding: 15px;
+            border-radius: 15px;
+            margin-top: 25px;
+            border-left: 5px solid #ff7eb3;
+        }
+        
+        .info-text {
+            color: #e91e63;
+            font-size: 0.95rem;
+        }
+        
+        .highlight {
+            background: linear-gradient(to right, #ff9a9e, #fad0c4);
+            padding: 3px 8px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        
+        @media (max-width: 500px) {
+            .container {
+                max-width: 100%;
+            }
+            
+            .status {
+                font-size: 1.8rem;
+            }
+            
+            .logo {
+                font-size: 2.5rem;
+            }
+            
+            .message {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="success-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <div class="status">成功连接</div>
+            <div class="logo">i3私端</div>
+        </div>
+        
+        <div class="content">
+            <div class="message">
+                您的连接已成功建立<br>
+                i3私端正在为您提供稳定服务
+            </div>
+            
+            <div class="decoration">
+                <div class="circle"></div>
+                <div class="circle"></div>
+                <div class="circle"></div>
+                <div class="circle"></div>
+                <div class="circle"></div>
+            </div>
+            
+            <div class="connection-info">
+                <p class="info-text">
+                    连接状态: <span class="highlight">稳定在线</span> | 
+                    持续时间: <span class="highlight">10年</span> | 
+                    安全等级: <span class="highlight">最高</span>
+                </p >
+            </div>
+            
+            <button class="action-btn" id="actionBtn">
+                <i class="fas fa-rocket"></i> 启动私端服务
+            </button>
+            
+            <div class="features">
+                <div class="feature">安全加密</div>
+                <div class="feature">快速连接</div>
+                <div class="feature">稳定传输</div>
+                <div class="feature">隐私保护</div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <div class="greeting">
+                祝你生活愉快，永远10年 <span class="heart">❤</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 简单的交互功能
+        const actionBtn = document.getElementById('actionBtn');
+        const circles = document.querySelectorAll('.circle');
+        
+        // 按钮点击效果
+        actionBtn.addEventListener('click', function() {
+            // 改变按钮文本和状态
+            const originalText = actionBtn.innerHTML;
+            actionBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> 服务启动中...';
+            actionBtn.disabled = true;
+            
+            // 模拟服务启动过程
+            setTimeout(() => {
+                actionBtn.innerHTML = '<i class="fas fa-check"></i> 服务已启动';
+                actionBtn.style.background = 'linear-gradient(to right, #4CAF50, #8BC34A)';
+                
+                // 添加成功效果
+                document.querySelector('.status').textContent = '服务运行中';
+                
+                // 更改圆圈颜色为绿色表示运行中
+                circles.forEach(circle => {
+                    circle.style.background = '#8BC34A';
+                });
+                
+                // 更新连接信息
+                document.querySelector('.info-text').innerHTML = `连接状态: <span class="highlight" style="background: #8BC34A;">运行中</span> | 
+                    持续时间: <span class="highlight">10年</span> | 
+                    安全等级: <span class="highlight">最高</span> |
+                    服务状态: <span class="highlight" style="background: #8BC34A;">活跃</span>
+                `;
+                
+                // 3秒后重置按钮状态
+                setTimeout(() => {
+                    actionBtn.innerHTML = originalText;
+                    actionBtn.disabled = false;
+                }, 3000);
+            }, 2000);
+        });
+        
+        // 添加鼠标悬停效果到圆圈
+        circles.forEach(circle => {
+            circle.addEventListener('mouseover', function() {
+                this.style.transform = 'scale(1.5)';
+            });
+            
+            circle.addEventListener('mouseout', function() {
+                this.style.transform = 'scale(1)';
+            });
+        });
+        
+        // 页面加载时的动画效果
+        document.addEventListener('DOMContentLoaded', function() {
+            // 延迟显示内容，增加动态感
+            const content = document.querySelector('.content');
+            content.style.opacity = '0';
+            
+            setTimeout(() => {
+                content.style.transition = 'opacity 1s';
+                content.style.opacity = '1';
+            }, 500);
+        });
+    </script>
+</body>
+</html>
